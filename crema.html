@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>345 Relief Cream | BLOOM</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lato&family=Poppins:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .navbar {
+      background-color: #E4A4C8;
+      padding: 20px 0;
+      position: relative;
+      z-index: 1000;
+    }
+
+    .navbar-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: white;
+      font-size: 1.8rem;
+      margin: 0;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 2rem;
+      color: white;
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .nav-links a.active {
+      border-bottom: 2px solid white;
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        height: 100vh;
+        width: 100%;
+        background-color: #E4A4C8;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 30px;
+        transition: right 0.3s ease;
+      }
+
+      .nav-links.show {
+        right: 0;
+      }
+    }
+
+    .producto-detalle {
+      max-width: 900px;
+      margin: 4rem auto;
+      padding: 0 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .producto-detalle img {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 10px;
+    }
+
+    .producto-info {
+      flex: 1;
+    }
+
+    .producto-info h2 {
+      font-family: 'Poppins', sans-serif;
+      margin-bottom: 1rem;
+      color: #D47BA0;
+    }
+
+    .producto-info p {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #444;
+    }
+
+    .btn-volver {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 0.5rem 1.2rem;
+      background-color: #E4A4C8;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      font-family: 'Poppins', sans-serif;
+      text-decoration: none;
+      transition: background 0.3s ease;
+    }
+
+    .btn-volver:hover {
+      background-color: #d28bb7;
+    }
+
+    .footer {
+      margin-top: 4rem;
+      background-color: #f0f0f0;
+      padding: 2rem 0;
+      text-align: center;
+    }
+  </style>
+  <script defer>
+    document.addEventListener("DOMContentLoaded", function () {
+      const menuToggle = document.querySelector(".menu-toggle");
+      const navLinks = document.querySelector(".nav-links");
+      menuToggle.addEventListener("click", () => {
+        navLinks.classList.toggle("show");
+      });
+    });
+  </script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container navbar-flex">
+      <h1 class="logo">BLOOM</h1>
+      <div class="menu-toggle">☰</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="productos.html" class="active">Productos</a></li>
+        <li><a href="beneficios.html">Beneficios</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <div class="producto-detalle">
+      <img src="assets/images/crema.jpg" alt="345 Relief Cream">
+      <div class="producto-info">
+        <h2>345 Relief Cream</h2>
+        <p style="text-align: justify;">Diseñada para calmar incluso las pieles más sensibles, esta crema en gel ligera ofrece una experiencia de alivio profundo sin fragancias ni irritantes. Formulada con niacinamida, resveratrol y una mezcla de ingredientes hidratantes de última generación, actúa como un bálsamo reparador para pieles enrojecidas, con marcas de acné o deshidratadas. Su textura acuosa y refrescante se funde con la piel, aportando hidratación duradera, fortaleciendo la barrera cutánea y restaurando la luminosidad natural del rostro. Perfecta para quienes buscan una crema versátil, efectiva y gentil para el día a día.</p>
+        <a class="btn-volver">Agregar al carrito</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 BLOOM</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!-- BLOOMÉ - index.html (hamburguesa CORREGIDA y funcional real) -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio | BLOOM</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lato&family=Poppins:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .navbar {
+      background-color: #E4A4C8;
+      padding: 20px 0;
+      position: relative;
+      z-index: 1000;
+    }
+  
+    .navbar-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+  
+    .logo {
+      color: white;
+      font-size: 1.8rem;
+      margin: 0;
+    }
+  
+    .menu-toggle {
+      display: none;
+      font-size: 2rem;
+      color: white;
+      cursor: pointer;
+      z-index: 1001;
+    }
+  
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+  
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  
+    .nav-links a.active {
+      border-bottom: 2px solid white;
+    }
+  
+    .testimonial-video video {
+      width: 100%;
+      border-radius: 8px;
+      max-width: 700px;
+      margin-bottom: 3rem;
+    }
+  
+    .footer-info {
+      background-color: #E5E5E5;
+      padding: 2rem 0;
+      margin-top: 3rem;
+    }
+  
+    .compra-look {
+      padding: 3rem 0;
+    }
+  
+    .look-grid {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+  
+    .look-item {
+      text-align: center;
+      max-width: 300px;
+    }
+  
+    .look-item img {
+      width: 100%;
+      max-height: 260px;
+      object-fit: cover;
+      border-radius: 10px;
+      transition: transform 0.3s ease;
+    }
+  
+    .look-item img:hover {
+      transform: scale(1.03);
+    }
+  
+    .look-item p {
+      margin-top: 0.8rem;
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+  
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+  
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        height: 100vh;
+        width: 100%;
+        background-color: #E4A4C8;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 30px;
+        transition: right 0.3s ease;
+      }
+  
+      .nav-links.show {
+        right: 0;
+      }
+  
+      .look-grid {
+        flex-direction: column;
+        align-items: center;
+      }
+  
+      .look-item {
+        max-width: 80%;
+      }
+  
+      .look-item img {
+        width: 100%;
+        max-height: 300px;
+      }
+    }
+  </style>
+  
+  <script defer>
+    document.addEventListener("DOMContentLoaded", function () {
+      const menuToggle = document.querySelector(".menu-toggle");
+      const navLinks = document.querySelector(".nav-links");
+      menuToggle.addEventListener("click", () => {
+        navLinks.classList.toggle("show");
+      });
+    });
+  </script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container navbar-flex">
+      <h1 class="logo">BLOOM</h1>
+      <div class="menu-toggle">☰</div>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Inicio</a></li>
+        <li><a href="productos.html">Productos</a></li>
+        <li><a href="beneficios.html">Beneficios</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <h2>Tu ritual de belleza empieza aquí</h2>
+      <p>Fórmulas minimalistas, efectivas y amables con tu piel. Inspiradas en el skincare natural.</p>
+    </div>
+  </header>
+
+  <section class="intro" style="padding: 5rem 0;">
+    <div class="container">
+      <h1>Bienvenida a BLOOM</h1>
+      <p>Una marca creada para las que buscan una belleza real. Ingredientes naturales, resultados visibles, y una experiencia sensorial que te conecta contigo misma. </p>
+      <a href="productos.html" class="btn-secondary">Ver catálogo completo</a>
+    </div>
+  </section>
+
+  <section class="testimonial-video" style="padding: 5rem 0;">
+    <div class="container" style="display: flex; flex-wrap: wrap; align-items: center; gap: 2rem;">
+      <div style="flex: 1; min-width: 300px;">
+        <h4>NUESTRO SKINCARE</h4>
+        <h2 style="font-weight: 600; font-size: 1.8rem; line-height: 1.3;">Un sérum que hidrata, ilumina y suaviza tu piel desde el primer uso.</h2>
+        <a href="serum.html" class="btn-secondary" style="margin: 1rem 0; display: inline-block;">Ver sérum</a>
+        <p style="font-size: 1.1rem;">★★★★★<br>“Me encantó este sérum desde el primer día. Siento mi piel más calmada, con menos rojeces y un brillo natural que se nota. Es ligero pero muy efectivo. ¡Lo uso todos los días!”<br><br>Sofía, clienta de BLOOM Sérum Hidratante.</p>
+      </div>
+      <div style="flex: 1; min-width: 300px;">
+        <video autoplay muted loop playsinline style="width: 100%; border-radius: 8px;">
+          <source src="assets/videos/bloom_serum.mp4" type="video/mp4">
+          Tu navegador no soporta video HTML5.
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <section class="compra-look">
+    <h2 style="text-align: center; margin-bottom: 2rem;">Compra el look</h2>
+    <div class="look-grid">
+      <div class="look-item">
+        <a href="crema.html">
+          <img src="assets/images/look1.jpg" alt="Look con crema 345" />
+        </a>
+        <p>Step into your best light con nuestra <a href="crema.html">345 Relief Cream</a>.</p>
+      </div>
+      <div class="look-item">
+        <a href="serum.html">
+          <img src="assets/images/look2.jpg" alt="Rutina con Sérum y Sun Serum" />
+        </a>
+        <p>Este es el secreto de una rutina radiante. Incluye nuestro <a href="serum.html">Sérum Niacinamida</a>.</p>
+      </div>
+      <div class="look-item">
+        <a href="solar.html">
+          <img src="assets/images/look3.jpg" alt="Gabriella con Sun Serum" />
+        </a>
+        <p>Gabriella usa <a href="solar.html">Sun Serum Water‑Fit</a></p>
+      </div>
+    </div>
+  </section>  
+
+  <section class="footer-info">
+    <div class="container">
+      <p>En BLOOM creemos en una belleza honesta y divertida. Inspiradas por el skincare real, celebramos tu libertad y tu presencia en cada etapa de tu ritual.</p>
+  
+      <div class="footer-columns">
+        <div>
+          <h4>¿CÓMO PODEMOS AYUDARTE?</h4>
+          <p>Contacto<br>Devoluciones<br>FAQ<br>Descuentos<br>Internacional<br>Responsabilidad</p>
+        </div>
+        <div>
+          <h4>SOBRE BLOOM</h4>
+          <p>Sobre nosotros<br>Carreras<br>Afiliados<br>Eventos<br>BLOOM para el bien</p>
+        </div>
+        <div>
+          <h4>REDES SOCIALES</h4>
+          <p>Instagram<br>Pinterest<br>Facebook<br>YouTube<br>TikTok</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 BLOOM</p>
+    </div>
+  </footer>
+</body>
+</html>

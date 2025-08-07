@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beneficios | BLOOM</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lato&family=Poppins:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .navbar {
+      background-color: #E4A4C8;
+      padding: 20px 0;
+      position: relative;
+      z-index: 1000;
+    }
+
+    .navbar-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: white;
+      font-size: 1.8rem;
+      margin: 0;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 2rem;
+      color: white;
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .nav-links a.active {
+      border-bottom: 2px solid white;
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        height: 100vh;
+        width: 100%;
+        background-color: #E4A4C8;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 30px;
+        transition: right 0.3s ease;
+      }
+
+      .nav-links.show {
+        right: 0;
+      }
+    }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .beneficio-section {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 4rem 2rem;
+      gap: 2rem;
+    }
+    .beneficio-text {
+      flex: 1;
+      min-width: 300px;
+    }
+    .beneficio-text h3 {
+      font-size: 1.8rem;
+      color: #000000;
+      font-family: 'Poppins', sans-serif;
+    }
+    .beneficio-text p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+    .beneficio-img {
+      flex: 1.5;
+      min-width: 200px;
+    }
+    .beneficio-img img {
+      width: 100%;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+    .container {
+      max-width: 1200px;
+      margin: auto;
+    }
+    @media (max-width: 768px) {
+      .beneficio-section {
+        flex-direction: column;
+      }
+    }
+  </style>
+  <script defer>
+    document.addEventListener("DOMContentLoaded", function () {
+      const menuToggle = document.querySelector(".menu-toggle");
+      const navLinks = document.querySelector(".nav-links");
+      menuToggle.addEventListener("click", () => {
+        navLinks.classList.toggle("show");
+      });
+    });
+  </script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container navbar-flex">
+      <h1 class="logo">BLOOM</h1>
+      <div class="menu-toggle">☰</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="productos.html">Productos</a></li>
+        <li><a href="beneficios.html" class="active">Beneficios</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <div class="container">
+      <h2 style="text-align:center; margin-top: 5rem; margin-bottom: 1.5rem;">Más que belleza: bienestar</h2>
+      <p style="text-align:center; max-width: 900px; margin: 0 auto 3rem;">En Bloom creemos que el cuidado de la piel es un ritual de conexión personal. Nuestras fórmulas no solo están diseñadas para transformar tu piel, sino también para ofrecer una experiencia sensorial y emocional.</p>
+
+      <section class="beneficio-section">
+        <div class="beneficio-text">
+          <h3>Ingredientes naturales</h3>
+          <p>Usamos activos como centella asiática, arroz fermentado y niacinamida para equilibrar, regenerar y fortalecer tu piel.</p>
+        </div>
+        <div class="beneficio-img">
+          <img src="assets/images/beneficio1.jpg" alt="Ingredientes naturales coreanos">
+        </div>
+      </section>
+
+      <section class="beneficio-section">
+        <div class="beneficio-text">
+          <h3>Filosofía minimalista</h3>
+          <p>Menos productos, más efectividad. Cada fórmula es precisa, sin ingredientes innecesarios ni promesas vacías.</p>
+        </div>
+        <div class="beneficio-img">
+          <img src="assets/images/beneficio2.jpg" alt="Filosofía minimalista">
+        </div>
+      </section>
+
+      <section class="beneficio-section">
+        <div class="beneficio-text">
+          <h3>Compromiso sostenible</h3>
+          <p>Packaging reciclable, libre de crueldad animal y procesos responsables. Cuidamos tu piel y el planeta.</p>
+        </div>
+        <div class="beneficio-img">
+          <img src="assets/images/beneficio3.jpg" alt="Compromiso sostenible">
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 BLOOM</p>
+    </div>
+  </footer>
+</body>
+</html>

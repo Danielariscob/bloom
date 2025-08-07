@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Productos | BLOOM</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lato&family=Poppins:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .navbar {
+      background-color: #E4A4C8;
+      padding: 20px 0;
+      position: relative;
+      z-index: 1000;
+    }
+
+    .navbar-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: white;
+      font-size: 1.8rem;
+      margin: 0;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 2rem;
+      color: white;
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .nav-links a.active {
+      border-bottom: 2px solid white;
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        height: 100vh;
+        width: 100%;
+        background-color: #E4A4C8;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 30px;
+        transition: right 0.3s ease;
+      }
+
+      .nav-links.show {
+        right: 0;
+      }
+    }
+    .btn-ver {
+        display: inline-block;
+        margin-top: 1rem;
+        padding: 0.5rem 1.2rem;
+        background-color: #E4A4C8;
+        color: white;
+        border: none;
+        border-radius: 20px;
+        font-family: 'Poppins', sans-serif;
+        text-decoration: none;
+        text-align: center;
+        transition: background 0.3s ease;
+        }
+
+        .btn-ver:hover {
+        background-color: #d28bb7;
+        }
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr); 
+        gap: 2rem;
+        }
+    .product-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between; 
+        align-items: center;
+        text-align: center;
+        background-color: white;
+        padding: 1.5rem;
+        border-radius: 12px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.05);
+        max-width: 300px;
+        height: 250px; 
+        }
+
+  </style>
+  <script defer>
+    document.addEventListener("DOMContentLoaded", function () {
+      const menuToggle = document.querySelector(".menu-toggle");
+      const navLinks = document.querySelector(".nav-links");
+      menuToggle.addEventListener("click", () => {
+        navLinks.classList.toggle("show");
+      });
+    });
+  </script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container navbar-flex">
+      <h1 class="logo">BLOOM</h1>
+      <div class="menu-toggle">☰</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="productos.html" class="active">Productos</a></li>
+        <li><a href="beneficios.html">Beneficios</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="productos">
+    <div class="container" style="padding: 3rem 0;">
+      <h2>Todos los Productos</h2>
+      <div class="grid">
+        <div class="card">
+          <img src="assets/images/tonico.jpg" alt="Tónico de Arroz">
+          <div class="product-card">  
+            <h4>Tónico de Arroz</h4>
+            <p>Ilumina e hidrata con extracto fermentado de arroz (77 %), controla el sebo y suaviza la textura de la piel.</p>
+            <a href="tonico.html" class="btn-ver">Ver</a>
+          </div>
+        </div>
+        <div class="card">
+          <img src="assets/images/solar.jpg" alt="Sun Serum Water‑Fit">
+          <div class="product-card">  
+            <h4>Sun Serum Water‑Fit</h4>
+            <p>Protección solar invisible y ultra ligera con centella y ácido hialurónico—hidrata, calma y no deja marca blanca.</p>
+            <a href="solar.html" class="btn-ver">Ver</a>
+          </div>
+        </div>
+        <div class="card">
+          <img src="assets/images/serum.jpg" alt="Sérum de Niacinamida">
+          <div class="product-card">   
+            <h4>Sérum Niacinamida 10 %</h4>
+            <p>Atenúa manchas y unifica el tono con niacinamida, tranexámico, arbutina e hidratantes para una piel “glass skin”.</p>
+            <a href="serum.html" class="btn-ver">Ver</a>
+          </div>
+        </div>
+        <div class="card">
+          <img src="assets/images/crema.jpg" alt="345 Relief Cream">
+          <div class="product-card">  
+          <h4>345 Relief Cream</h4>
+          <p>Gel‑crema ligero, calmante y sin fragancias, con niacinamida, resveratrol e ingredientes hidratantes para pieles sensibles y marcas de acné.</p>
+          <a href="crema.html" class="btn-ver">Ver</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 BLOOM</p>
+    </div>
+  </footer>
+</body>
+</html>

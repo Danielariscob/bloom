@@ -129,6 +129,24 @@
       padding: 2rem 0;
       text-align: center;
     }
+    .iconos-producto {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+    
+    .iconos-producto img {
+      width: 70px;
+      height: auto;
+      object-fit: contain;
+      filter: grayscale(100%); /* opcional para estilo minimal */
+      opacity: 0.8; /* opcional para suavizar */
+      transition: opacity 0.3s;
+    }
+    
+    .iconos-producto img:hover {
+      opacity: 1;
+    }
   </style>
   <script defer>
     document.addEventListener("DOMContentLoaded", function () {
@@ -136,6 +154,25 @@
       const navLinks = document.querySelector(".nav-links");
       menuToggle.addEventListener("click", () => {
         navLinks.classList.toggle("show");
+      });
+
+      // 👇 Código del contador aquí adentro
+      const cantidadSpan = document.getElementById("cantidad");
+      const sumarBtn = document.getElementById("sumar");
+      const restarBtn = document.getElementById("restar");
+
+      let cantidad = 1;
+
+      sumarBtn.addEventListener("click", () => {
+        cantidad++;
+        cantidadSpan.textContent = cantidad;
+      });
+
+      restarBtn.addEventListener("click", () => {
+        if (cantidad > 1) {
+          cantidad--;
+          cantidadSpan.textContent = cantidad;
+        }
       });
     });
   </script>
@@ -158,9 +195,17 @@
     <div class="producto-detalle">
       <img src="assets/images/serum.jpg" alt="Sérum de Niacinamida">
       <div class="producto-info">
+        <div class="iconos-producto">
+          <img src="assets/images/fragrance-free.png" alt="Sin fragancia" title="Sin fragancia">
+          <img src="assets/images/cruelty-free.png" alt="Libre de crueldad" title="Libre de crueldad animal">
+        </div>        
         <h2>Sérum de Niacinamida</h2>
         <p style="text-align: justify;">Una fórmula avanzada diseñada para transformar visiblemente la apariencia de tu piel. Este sérum combina el poder de la niacinamida al 10 % con el ácido tranexámico al 4 %, dos ingredientes de alto rendimiento conocidos por su capacidad para unificar el tono, reducir manchas oscuras y mejorar la textura. Enriquecido con arbutina e hidratantes naturales, ayuda a revelar una piel luminosa, suave y con ese acabado tipo “glass skin” tan deseado. Su textura ligera se absorbe al instante, dejando un acabado fresco y sin residuos. Ideal para pieles con hiperpigmentación, marcas de acné o falta de brillo.</p>
-        <a class="btn-volver">Agregar al carrito</a>
+        <div class="contador">
+          <button id="restar">−</button>
+          <span id="cantidad">1</span>
+          <button id="sumar">+</button>
+        </div><a class="btn-volver">Agregar al carrito</a>
       </div>
     </div>
   </main>
